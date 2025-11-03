@@ -1,0 +1,71 @@
+# ===========================================
+# Docker Compose - Data Warehouse Bout en Bout
+# ===========================================
+# Version: 2.0
+# Services: PostgreSQL + ETL Python
+# ===========================================
+
+version: "3.9"
+
+services:
+  # ===========================================
+  # PostgreSQL - Data Warehouse
+  # ===========================================
+  datawarehouse:
+    image: postgres:15-alpine
+    container_name: datawarehouse
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sylla
+      POSTGRES_PASSWORD: sylla
+      POSTGRES_DB: mydatabase
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sylla -d mydatabase"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ===========================================
+  # Python ETL Container
+  # ===========================================
+  python_etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etl_python
+    restart: unless-stopped
+    volumes:
+      - ./etl:/usr/src/etl:ro
+      - ./daily_data:/usr/src/daily_data:ro
+      - ./processed_files:/usr/src/processed_files
+    depends_on:
+      datawarehouse:
+        condition: service_healthy
+    networks:
+      - backend
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Africa/Abidjan
+
+# ===========================================
+# Volumes
+# ===========================================
+volumes:
+  pgdata:
+    driver: local
+
+# ===========================================
+# Networks
+# ===========================================
+networks:
+  backend:
+    driver: bridge

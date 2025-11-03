@@ -1,0 +1,25 @@
+# ==========================================
+# Requirements - Data Warehouse Data Vault 2.0
+# ==========================================
+# Python: 3.11+
+# Projet: ETL avec Airflow et Data Vault
+# ==========================================
+
+# Core Airflow
+apache-airflow==2.8.1
+apache-airflow-providers-docker==3.10.0
+apache-airflow-providers-postgres==5.10.0
+
+# Data Processing
+pandas==2.1.1
+numpy==1.26.0
+
+# Database
+psycopg2-binary==2.9.9
+
+# Date/Time
+pendulum==3.0.0
+python-dateutil==2.8.2
+
+# Docker Integration
+docker==7.0.0

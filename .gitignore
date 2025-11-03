@@ -1,0 +1,71 @@
+# ==========================================
+# Données - NE PAS PARTAGER
+# ==========================================
+daily_data/
+processed_files/
+*.csv
+*.xlsx
+*.xls
+*.json
+
+# ==========================================
+# Environnement virtuel Python
+# ==========================================
+airflow_env/
+venv/
+env/
+.venv/
+ENV/
+
+# ==========================================
+# Fichiers Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+
+# ==========================================
+# Airflow - Fichiers générés
+# ==========================================
+airflow/logs/
+airflow/*.pid
+airflow/*.db
+airflow/*.db-shm
+airflow/*.db-wal
+airflow/airflow.cfg
+airflow/webserver_config.py
+airflow/standalone_admin_password.txt
+
+# ==========================================
+# Backups et logs
+# ==========================================
+*.log
+*.backup_v*
+*.bak
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Docker
+# ==========================================
+*.env
+.env.local
+
+# ==========================================
+# Fichiers système
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# ==========================================
+# Fichiers de suivi
+# ==========================================
+processed_files.txt
+etl_errors.log
